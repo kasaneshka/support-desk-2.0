@@ -1,0 +1,13 @@
+{
+  "label": "sql",
+  "repeats": 5,
+  "open_total": 14952,
+  "violated_total": 7979,
+  "categories": 10,
+  "checksum": "0ea6ce47",
+  "queries": 2,
+  "server_ms": 56.3,
+  "db_ms": 53.85,
+  "client_ms": 57.571367000036844,
+  "max_age_ms": 0.0
+}

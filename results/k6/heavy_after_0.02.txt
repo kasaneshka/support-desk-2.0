@@ -1,0 +1,33 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:heavy}
+    ✓ 'p(95)<500' p(95)=7.64ms
+
+    http_req_failed{scenario:heavy}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=59.59ms min=4.15ms med=68.19ms p(90)=72.53ms p(95)=75.37ms max=78.38ms
+      { expected_response:true }...: avg=59.59ms min=4.15ms med=68.19ms p(90)=72.53ms p(95)=75.37ms max=78.38ms
+      { scenario:heavy }...........: avg=5.83ms  min=4.15ms med=5.46ms  p(90)=7.4ms   p(95)=7.64ms  max=7.88ms 
+    http_req_failed................: 0.00%  0 out of 30
+      { scenario:heavy }...........: 0.00%  0 out of 3
+    http_reqs......................: 30     0.246353/s
+
+    EXECUTION
+    iteration_duration.............: avg=6.52ms  min=4.82ms med=5.95ms  p(90)=8.22ms  p(95)=8.5ms   max=8.78ms 
+    iterations.....................: 3      0.024635/s
+    vus............................: 0      min=0       max=0 
+    vus_max........................: 50     min=50      max=50
+
+    NETWORK
+    data_received..................: 605 kB 5.0 kB/s
+    data_sent......................: 6.2 kB 51 B/s
+
+
+

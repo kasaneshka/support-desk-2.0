@@ -1,0 +1,13 @@
+{
+  "label": "snapshot",
+  "repeats": 5,
+  "open_total": 14953,
+  "violated_total": 7979,
+  "categories": 10,
+  "checksum": "0e76a3f5",
+  "queries": 2,
+  "server_ms": 2.6,
+  "db_ms": 0.97,
+  "client_ms": 3.754419999950187,
+  "max_age_ms": 2432.0
+}
