@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from . import rules
+from . import events, rules, summaries
 from .config import settings
 from .db import Stats, commit, current_stats, get_db
 from .models import Category, Comment, Ticket, User
@@ -188,6 +188,7 @@ def create_ticket(data: TicketIn, user: User = Depends(current_user), db: Sessio
                     author=user, created_at=now, updated_at=now)
     db.add(ticket)
     commit(db)
+    events.publish_change("ticket_created", ticket.id)
     return ticket_short(ticket)
 
 
@@ -200,6 +201,7 @@ def change_status(ticket_id: int, data: StatusIn, user: User = Depends(agent_onl
     ticket.status = data.status
     ticket.updated_at = datetime.now(timezone.utc)
     commit(db)
+    events.publish_change("status_changed", ticket.id)
     return {"id": ticket.id, "status": ticket.status}
 
 
@@ -214,43 +216,21 @@ def add_comment(ticket_id: int, data: CommentIn, user: User = Depends(current_us
     ticket.updated_at = now
     db.add(comment)
     commit(db)
+    events.publish_change("comment_added", ticket.id)
     return {"id": comment.id, "author": user_dict(user), "body": comment.body,
             "created_at": comment.created_at.isoformat()}
 
 
 # ---------- сводка ----------
 @app.get("/api/summary")
-def summary(user: User = Depends(agent_only), db: Session = Depends(get_db)):
-    """Открытые заявки по категориям и доля нарушивших норматив срока реакции."""
-    now = datetime.now(timezone.utc)
-    categories = db.scalars(select(Category).order_by(Category.id)).all()
-    open_tickets = db.scalars(select(Ticket).where(Ticket.status.in_(rules.OPEN_STATUSES))).all()
+def summary(response: Response, user: User = Depends(agent_only), db: Session = Depends(get_db)):
+    """Открытые заявки по категориям и доля нарушивших норматив срока реакции.
 
-    per_category = {c.id: {"open": 0, "violated": 0} for c in categories}
-    norms = {c.id: c.reaction_norm_minutes for c in categories}
-    for t in open_tickets:
-        first_reply = rules.first_agent_reply([(c.created_at, c.author.role) for c in t.comments])
-        row = per_category[t.category_id]
-        row["open"] += 1
-        if rules.is_norm_violated(t.created_at, first_reply, norms[t.category_id], now):
-            row["violated"] += 1
-
-    items = []
-    for c in categories:
-        row = per_category[c.id]
-        items.append({
-            "category_id": c.id, "name": c.name, "reaction_norm_minutes": c.reaction_norm_minutes,
-            "open": row["open"], "violated": row["violated"],
-            "violated_share": round(row["violated"] / row["open"], 4) if row["open"] else 0.0,
-        })
-    open_total = sum(i["open"] for i in items)
-    violated_total = sum(i["violated"] for i in items)
-    return {
-        "open_total": open_total,
-        "violated_total": violated_total,
-        "violated_share": round(violated_total / open_total, 4) if open_total else 0.0,
-        "by_category": items,
-    }
+    Режим snapshot: отдаётся готовая сводка, её пересчитывает фоновый обработчик; возраст — в X-Summary-Age-ms.
+    """
+    payload, age_ms = summaries.get_summary(db)
+    response.headers["X-Summary-Age-ms"] = f"{age_ms:.0f}"
+    return payload
 
 
 # ---------- клиент ----------

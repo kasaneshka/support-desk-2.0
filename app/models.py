@@ -1,6 +1,7 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .config import settings
@@ -53,3 +54,20 @@ class Comment(Base):
 
     ticket: Mapped[Ticket] = relationship(back_populates="comments")
     author: Mapped[User] = relationship()
+
+
+class SummarySnapshot(Base):
+    """Готовая сводка (одна строка id=1): её читает GET /api/summary в режиме snapshot."""
+    __tablename__ = "summary_snapshot"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    payload: Mapped[dict] = mapped_column(JSONB)
+    version: Mapped[int] = mapped_column(Integer, default=0)          # сколько раз пересчитана
+    events_applied: Mapped[int] = mapped_column(Integer, default=0)   # сколько разных событий учтено
+    computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class SummaryEvent(Base):
+    """Учтённые события: по event_id обработчик отбрасывает повторы (запись в одной транзакции со сводкой)."""
+    __tablename__ = "summary_events"
+    event_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    applied_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

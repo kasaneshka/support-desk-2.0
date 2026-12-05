@@ -54,6 +54,8 @@ def find_pids(kind, app_pattern):
     if kind in ("db", "k6"):
         want = "postgres" if kind == "db" else "k6"
         return [p for p, (_, comm) in info.items() if comm == want]
+    if kind == "worker":  # фоновый обработчик очереди (python -m app.worker), третье задание
+        return sorted(p for p in info if "app.worker" in (read(f"/proc/{p}/cmdline") or "").replace("\0", " "))
     roots = []
     for p, (_, comm) in info.items():
         if comm == "k6":
@@ -112,7 +114,7 @@ class Sampler(threading.Thread):
         while not self.stop_flag.wait(self.interval):
             now = time.time()
             dt = now - prev_t
-            groups = {k: find_pids(k, self.app_pattern) for k in ("app", "db", "k6")}
+            groups = {k: find_pids(k, self.app_pattern) for k in ("app", "db", "k6", "worker")}
             cpu = {}
             for kind, pids in groups.items():
                 total = 0.0
@@ -136,7 +138,7 @@ class Sampler(threading.Thread):
                     pass
             self.rows.append({
                 "t_sec": round(now - self.t0, 1), "step": self.step,
-                "app_cpu_pct": round(cpu["app"], 1), "db_cpu_pct": round(cpu["db"], 1), "k6_cpu_pct": round(cpu["k6"], 1),
+                "app_cpu_pct": round(cpu["app"], 1), "db_cpu_pct": round(cpu["db"], 1), "k6_cpu_pct": round(cpu["k6"], 1), "worker_cpu_pct": round(cpu["worker"], 1),
                 "machine_cpu_pct": round(busy * NCPU * 100, 1),
                 "app_rss_mb": round(sum(rss_mb(p, "VmRSS") for p in groups["app"]), 1),
                 "db_rss_mb": round(sum(rss_mb(p, "RssAnon") for p in groups["db"]), 1),

@@ -2,6 +2,8 @@ import os
 
 # тесты работают в отдельной схеме той же базы — рабочие данные не затрагиваются
 os.environ["DB_SCHEMA"] = os.environ.get("TEST_DB_SCHEMA", "anzhelika_merdenova_test")
+# контрактные тесты идут в режиме live (сводка считается сразу); режим snapshot проверяет tests/test_summary_queue.py
+os.environ["SUMMARY_MODE"] = "live"
 
 from datetime import datetime, timedelta, timezone  # noqa: E402
 
@@ -33,7 +35,9 @@ def data(schema):
     """Небольшой набор данных, пересоздаётся перед каждым тестом."""
     with engine.begin() as conn:
         conn.execute(text(f'TRUNCATE "{settings.db_schema}".comments, "{settings.db_schema}".tickets, '
-                          f'"{settings.db_schema}".users, "{settings.db_schema}".categories RESTART IDENTITY CASCADE'))
+                          f'"{settings.db_schema}".users, "{settings.db_schema}".categories, '
+                          f'"{settings.db_schema}".summary_snapshot, "{settings.db_schema}".summary_events '
+                          'RESTART IDENTITY CASCADE'))
     db = SessionLocal()
     agent = User(login="agent", name="Агент", role="agent", password_hash=PW)
     alice = User(login="alice", name="Алиса", role="customer", password_hash=PW)
@@ -86,3 +90,13 @@ def agent_client(data):
 @pytest.fixture()
 def alice_client(data):
     return _logged("alice")
+
+
+@pytest.fixture()
+def queue():
+    """Очередь в памяти вместо Redis."""
+    from app import events
+    q = events.MemoryQueue()
+    events.set_queue(q)
+    yield q
+    events.set_queue(None)

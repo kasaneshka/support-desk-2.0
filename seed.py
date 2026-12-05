@@ -123,6 +123,12 @@ def main():
     finally:
         raw.close()
 
+    try:  # событие в очереди относится к прежним данным: очередь возвращается в исходное состояние
+        from app.events import RedisQueue
+        RedisQueue().purge()
+    except Exception:  # noqa: BLE001 — Redis не нужен в режиме SUMMARY_MODE=live
+        pass
+
     with engine.connect() as conn:
         print(f"наполнение «{size}», схема {settings.db_schema}:")
         for table in ("users", "categories", "tickets", "comments"):

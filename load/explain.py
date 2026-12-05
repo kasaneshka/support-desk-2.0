@@ -16,6 +16,17 @@ QUERIES = [
     ("Список: фильтр status=new", f"SELECT * FROM \"{S}\".tickets WHERE status = 'new' ORDER BY created_at DESC, id DESC LIMIT 20 OFFSET 0"),
     ("Сводка: комментарии одной заявки (запрос, который выполняется в цикле)",
      f'SELECT * FROM "{S}".comments WHERE ticket_id = 70000 ORDER BY created_at, id'),
+    ("Сводка: один агрегирующий запрос (после правки, третье задание)", f"""
+WITH first_reply AS (
+    SELECT c.ticket_id, min(c.created_at) AS at
+    FROM "{S}".comments c JOIN "{S}".users u ON u.id = c.author_id
+    WHERE u.role = 'agent' GROUP BY c.ticket_id)
+SELECT cat.id, cat.name, cat.reaction_norm_minutes, count(t.id) AS open,
+       count(t.id) FILTER (WHERE coalesce(fr.at, now()) - t.created_at > make_interval(mins => cat.reaction_norm_minutes)) AS violated
+FROM "{S}".categories cat
+LEFT JOIN "{S}".tickets t ON t.category_id = cat.id AND t.status IN ('new', 'in_progress')
+LEFT JOIN first_reply fr ON fr.ticket_id = t.id
+GROUP BY cat.id, cat.name, cat.reaction_norm_minutes ORDER BY cat.id"""),
 ]
 out = []
 with psycopg.connect(url) as db:
