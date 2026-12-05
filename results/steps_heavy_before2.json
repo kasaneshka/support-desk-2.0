@@ -1,0 +1,105 @@
+{
+  "scenario": "heavy",
+  "duration": "120s",
+  "rates": [
+    0.02,
+    0.04,
+    0.08,
+    0.16
+  ],
+  "env": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "cores": 12,
+    "memory_gb": 7.6,
+    "os": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)",
+    "commit": "b8d5d0df6fbdd9c4faf4e5f7783da10a7b1c303d",
+    "dirty": true
+  },
+  "app_processes": 1,
+  "thresholds": {
+    "p95_ms": 500.0,
+    "error_rate": 0.01
+  },
+  "knee_rate": 0.02,
+  "allowed_rate": null,
+  "steps": [
+    {
+      "rate": 0.02,
+      "duration_s": 120,
+      "p50_ms": 9904.869227,
+      "p95_ms": 10286.7488624,
+      "max_ms": 10329.179933,
+      "fail_rate": 0,
+      "requests": 3,
+      "dropped": 0,
+      "iterations": 3,
+      "actual_rate": 0.025,
+      "rejections_409": 0,
+      "k6_exit": 99,
+      "errors_by_op": {},
+      "passed": false,
+      "error_samples": [],
+      "t_end_sec": 125.2
+    },
+    {
+      "rate": 0.04,
+      "duration_s": 120,
+      "p50_ms": 9937.602976,
+      "p95_ms": 10108.5338796,
+      "max_ms": 10144.418637,
+      "fail_rate": 0,
+      "requests": 5,
+      "dropped": 0,
+      "iterations": 5,
+      "actual_rate": 0.042,
+      "rejections_409": 0,
+      "k6_exit": 99,
+      "errors_by_op": {},
+      "passed": false,
+      "error_samples": [],
+      "t_end_sec": 247.4
+    },
+    {
+      "rate": 0.08,
+      "duration_s": 120,
+      "p50_ms": 9959.539141,
+      "p95_ms": 12369.843775,
+      "max_ms": 13793.820051,
+      "fail_rate": 0,
+      "requests": 9,
+      "dropped": 0,
+      "iterations": 9,
+      "actual_rate": 0.075,
+      "rejections_409": 0,
+      "k6_exit": 99,
+      "errors_by_op": {},
+      "passed": false,
+      "error_samples": [],
+      "t_end_sec": 369.5
+    },
+    {
+      "rate": 0.16,
+      "duration_s": 120,
+      "p50_ms": 52851.065526,
+      "p95_ms": 59996.70434135,
+      "max_ms": 59996.729891,
+      "fail_rate": 0.5,
+      "requests": 10,
+      "dropped": 0,
+      "iterations": 10,
+      "actual_rate": 0.083,
+      "rejections_409": 0,
+      "k6_exit": 99,
+      "errors_by_op": {
+        "summary": 5
+      },
+      "passed": false,
+      "error_samples": [
+        "GET /api/summary 0 null"
+      ],
+      "t_end_sec": 499.8
+    }
+  ]
+}

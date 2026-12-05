@@ -1,0 +1,118 @@
+{
+  "scenario": "mixed",
+  "duration": "30s",
+  "rates": [
+    64.0,
+    128.0,
+    256.0,
+    512.0
+  ],
+  "env": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "cores": 12,
+    "memory_gb": 7.6,
+    "os": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)",
+    "commit": "1ae4632e385fafae7a535c2bedd0dbf721812f05",
+    "dirty": true
+  },
+  "app_processes": 1,
+  "thresholds": {
+    "p95_ms": 500.0,
+    "error_rate": 0.01
+  },
+  "knee_rate": 128.0,
+  "allowed_rate": 64.0,
+  "steps": [
+    {
+      "rate": 64.0,
+      "duration_s": 30,
+      "p50_ms": 15.27119,
+      "p95_ms": 43.332574,
+      "max_ms": 153.278195,
+      "fail_rate": 0,
+      "requests": 1921,
+      "dropped": 0,
+      "iterations": 1921,
+      "actual_rate": 64.033,
+      "rejections_409": 0,
+      "k6_exit": 0,
+      "errors_by_op": {},
+      "passed": true,
+      "error_samples": [],
+      "t_end_sec": 35.4
+    },
+    {
+      "rate": 128.0,
+      "duration_s": 30,
+      "p50_ms": 59994.46228199999,
+      "p95_ms": 59995.6361205,
+      "max_ms": 59996.28361,
+      "fail_rate": 0.6005154639175257,
+      "requests": 776,
+      "dropped": 3064,
+      "iterations": 776,
+      "actual_rate": 25.867,
+      "rejections_409": 0,
+      "k6_exit": 99,
+      "errors_by_op": {
+        "categories": 14,
+        "status": 28,
+        "create": 24,
+        "summary": 5,
+        "me": 19,
+        "card": 111,
+        "list_deep": 23,
+        "comment": 56,
+        "list_new": 71,
+        "list_first": 115
+      },
+      "passed": false,
+      "error_samples": [
+        "GET /api/categories 0 null",
+        "GET /api/categories 500 Internal Server Error",
+        "GET /api/me 0 null",
+        "GET /api/me 500 Internal Server Error",
+        "GET /api/summary 0 null"
+      ],
+      "t_end_sec": 110.2
+    },
+    {
+      "rate": 256.0,
+      "duration_s": 30,
+      "p50_ms": 0,
+      "p95_ms": 0,
+      "max_ms": 0,
+      "fail_rate": 0,
+      "requests": 0,
+      "dropped": 0,
+      "iterations": 0,
+      "actual_rate": 0.0,
+      "rejections_409": 0,
+      "k6_exit": 107,
+      "errors_by_op": {},
+      "passed": true,
+      "error_samples": [],
+      "t_end_sec": 173.5
+    },
+    {
+      "rate": 512.0,
+      "duration_s": 30,
+      "p50_ms": 0,
+      "p95_ms": 0,
+      "max_ms": 0,
+      "fail_rate": 0,
+      "requests": 0,
+      "dropped": 0,
+      "iterations": 0,
+      "actual_rate": 0.0,
+      "rejections_409": 0,
+      "k6_exit": 107,
+      "errors_by_op": {},
+      "passed": true,
+      "error_samples": [],
+      "t_end_sec": 233.9
+    }
+  ]
+}

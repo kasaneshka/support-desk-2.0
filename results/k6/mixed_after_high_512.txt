@@ -1,0 +1,32 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:mixed}
+    ✓ 'p(95)<500' p(95)=0s
+
+    http_req_failed{scenario:mixed}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration......: avg=59.99s min=59.99s med=59.99s p(90)=59.99s p(95)=59.99s max=59.99s
+      { scenario:mixed }...: avg=0s     min=0s     med=0s     p(90)=0s     p(95)=0s     max=0s    
+    http_req_failed........: 100.00% 1 out of 1
+      { scenario:mixed }...: 0.00%   0 out of 0
+    http_reqs..............: 1       0.016666/s
+
+    EXECUTION
+    vus....................: 0       min=0                  max=0 
+    vus_max................: 50      min=50                 max=50
+
+    NETWORK
+    data_received..........: 0 B     0 B/s
+    data_sent..............: 168 B   2.7999365743434184 B/s
+
+
+
+time="2026-12-06T01:34:37+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/login\": request timeout"
+time="2026-12-06T01:34:37+03:00" level=error msg="Error: вход не удался: 0\n\tat setup (file:///home/likam/support-desk.2.0/load/k6/test.js:66:35(39))\n" hint="script exception" source=stacktrace
