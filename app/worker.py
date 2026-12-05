@@ -48,6 +48,10 @@ def run(queue, stop=None, log=print):
         except Exception as e:  # noqa: BLE001 — например, база пересоздаётся; сообщения не подтверждены и придут снова
             log(f"ошибка обработки: {e}")
             time.sleep(1)
+            try:  # очередь могли удалить (seed.py очищает её) — вместе с очередью исчезает и группа потребителей
+                queue.ensure_group()
+            except Exception:  # noqa: BLE001
+                pass
 
 
 def main():

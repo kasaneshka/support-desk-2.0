@@ -13,7 +13,9 @@ from pathlib import Path
 R = Path("results")
 ap = argparse.ArgumentParser()
 ap.add_argument("--after-tag", default="after")
-tag = ap.parse_args().after_tag
+ap.add_argument("--before-tag", default="", help="тег исходных замеров (например, before2 — повторные замеры старой версии)")
+_a = ap.parse_args()
+tag, btag = _a.after_tag, _a.before_tag
 f = lambda x, n=1: f"{x:.{n}f}".replace(".", ",")
 
 
@@ -69,7 +71,7 @@ def plot(scn, before, after, name):
 
 
 for scn, title in (("mixed", "Таблица 6 – Смешанный профиль"), ("heavy", "Таблица 7 – Тяжёлая операция (сводка)")):
-    b, a = load(scn), load(scn, tag)
+    b, a = load(scn, btag), load(scn, tag)
     if not b:
         continue
     table(title, "До", b)
@@ -87,7 +89,7 @@ for scn, title in (("mixed", "Таблица 6 – Смешанный профи
 
 print("\nТаблица 8 – Граница нагрузки и ресурс (процессор процесса приложения, % одного ядра, среднее за ступень)")
 for scn, nm in (("mixed", "Смешанный"), ("heavy", "Тяжёлая операция")):
-    for t, ver in (("", "до"), (tag, "после")):
+    for t, ver in ((btag, "до"), (tag, "после")):
         d = load(scn, t)
         if not d:
             continue
