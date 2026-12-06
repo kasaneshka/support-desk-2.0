@@ -1,0 +1,955 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:mixed}
+    ✗ 'p(95)<500' p(95)=59.99s
+
+    http_req_failed{scenario:mixed}
+    ✗ 'rate<0.01' rate=65.86%
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    err_card.......................: 110    1.552257/s
+    err_categories.................: 15     0.211671/s
+    err_comment....................: 56     0.79024/s
+    err_create.....................: 24     0.338674/s
+    err_list_deep..................: 24     0.338674/s
+    err_list_first.................: 116    1.636926/s
+    err_list_new...................: 68     0.959577/s
+    err_me.........................: 18     0.254006/s
+    err_status.....................: 29     0.409231/s
+    err_summary....................: 5      0.070557/s
+
+    HTTP
+    http_req_duration..............: avg=39.14s min=23.29ms med=59.99s   p(90)=59.99s p(95)=59.99s max=1m0s 
+      { expected_response:true }...: avg=4.52s  min=23.29ms med=762.09ms p(90)=30.26s p(95)=30.59s max=30.9s
+      { scenario:mixed }...........: avg=40.64s min=45.03ms med=59.99s   p(90)=59.99s p(95)=59.99s max=1m0s 
+    http_req_failed................: 63.43% 465 out of 733
+      { scenario:mixed }...........: 65.86% 465 out of 706
+    http_reqs......................: 733    10.343678/s
+
+    EXECUTION
+    dropped_iterations.............: 3135   44.239333/s
+    iteration_duration.............: avg=40.64s min=45.48ms med=1m0s     p(90)=1m0s   p(95)=1m0s   max=1m0s 
+    iterations.....................: 706    9.96267/s
+    vus............................: 57     min=0          max=500
+    vus_max........................: 500    min=50         max=500
+
+    NETWORK
+    data_received..................: 1.2 MB 18 kB/s
+    data_sent......................: 144 kB 2.0 kB/s
+
+
+
+time="2026-12-06T14:06:49+03:00" level=warning msg="Insufficient VUs, reached 500 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=mixed
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/categories 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR POST /api/tickets 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR POST /api/tickets 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/tickets/{id} 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/me 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/tickets (status=new) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR GET /api/tickets/{id} 500 Internal Server Error" source=console
+time="2026-12-06T14:07:13+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/summary\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/summary 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/14998/status\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/41633/comments\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/1783\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/1799/comments\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/58337\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/41123\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/30690/comments\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/58184\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/61753\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/6598\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/66377/status\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/28266\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/61326\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/50480/comments\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/3353\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/41046\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/25063/comments\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/11907\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/28631/status\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/48278\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/34115/comments\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 500 Internal Server Error" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/52270/status\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/9478\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/50456\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/34797/comments\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/36782\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:43+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:43+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/69965\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/summary\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/summary 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/40779/comments\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/20677\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/31437/status\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/36092\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/38171/comments\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/27658/comments\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/70721\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/60077\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/59608/comments\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/26126\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/30328\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/36892/comments\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/44926\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/48370/status\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/60680\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/41805\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/68372/comments\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/56967\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/31658\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/67500/comments\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/25298\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/44150/status\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/39777\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/5111/comments\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/47644\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/20996/status\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:44+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/47802\": request timeout"
+time="2026-12-06T14:07:44+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/59985\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/12791/comments\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/62625\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/50611\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/59903/comments\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/44996\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/25004/status\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/37740\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/3317/comments\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/68897/status\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/68697\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/5183\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/51498/comments\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/33845\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/58022\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/summary\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/summary 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/47073/comments\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/12420\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/70273/status\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/25721\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/14270/comments\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/6266/comments\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/9730\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/70664\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/19056/comments\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/15121\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:45+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:45+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/64203\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/28338/comments\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/37550\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/52813/status\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/38826\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/22050\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/67591/comments\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/69145\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/72727\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/31398/comments\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/55808\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/26673/status\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/44016\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/69192/comments\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/49922\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/30932/status\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/62782\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/3005\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/68335/comments\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/27523\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/17166\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/59174/comments\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/5991\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/43698/status\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/73507\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/8232/comments\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/30594/status\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:46+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/25594\": request timeout"
+time="2026-12-06T14:07:46+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/72040\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/37919/comments\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/35215\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/17990\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/summary\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/summary 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/57228/comments\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/26350\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/36034/status\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/53417\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/8399/comments\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/40405/comments\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/57988\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/27902\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/36963/comments\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/40655\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/73043\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/60969/comments\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/74405\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/47001/status\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/4850\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/52225\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/31352/comments\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/74676\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/28244\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/58198/comments\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/1504\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/60704/status\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:47+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:47+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/29197\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/42587/comments\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/72554\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/6486/status\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/48443\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/35817\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/8021/comments\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/43783\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/67588\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/8865/comments\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/61350\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/2935/status\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/38821\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/49937/comments\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/71654/status\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/2017\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/27377\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/32205/comments\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/6816\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/69304\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/summary\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/summary 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/3398/comments\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/65966\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/19582/status\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/57541\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/14919/comments\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/16016/comments\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/53006\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:48+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:48+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/31886\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/16486/comments\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/74087\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/40416\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/53430/comments\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/70368\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/56084/status\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/61082\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/53010\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/57064/comments\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/68810\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/10720\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/158/comments\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/62595\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/264/status\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/15144\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/me\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/me 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/53323/comments\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/66276\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/45569/status\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/39424\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/categories\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/categories 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/67119\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=10&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 10) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/31888/comments\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/69939\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/74463\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20&status=new\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (status=new) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Post \"http://localhost:8000/api/tickets/69192/comments\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR POST /api/tickets/{id}/comments 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets?page=1&size=20\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets (стр. 1) 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:8000/api/tickets/17933\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR GET /api/tickets/{id} 0 null" source=console
+time="2026-12-06T14:07:49+03:00" level=warning msg="Request Failed" error="Patch \"http://localhost:8000/api/tickets/25631/status\": request timeout"
+time="2026-12-06T14:07:49+03:00" level=error msg="ERR PATCH /api/tickets/{id}/status 0 null" source=console
+time="2026-12-06T14:07:50+03:00" level=error msg="thresholds on metrics 'http_req_duration{scenario:mixed}, http_req_failed{scenario:mixed}' have been crossed"
